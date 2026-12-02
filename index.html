@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEDNEXUS · Asistente Nexus (prototipo)</title>
+<meta name="description" content="Nexus, asistente inteligente de apoyo al razonamiento clínico con casos simulados. Detecta información faltante, reconoce su incertidumbre y explica con evidencia.">
+<meta property="og:title" content="MEDNEXUS · Asistente Nexus">
+<meta property="og:description" content="Asistente inteligente de apoyo al razonamiento clínico con casos simulados.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mednexus-expo.github.io/mednexus/">
+<meta property="og:image" content="https://mednexus-expo.github.io/mednexus/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mednexus-expo.github.io/mednexus/">
+<meta name="theme-color" content="#04243D">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Identidad MEDNEXUS: degradado del logo, logo M y robot Nexus (se reutilizan en todo el sitio) -->
+<svg class="defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0063E1"/><stop offset=".5" stop-color="#0584F5"/><stop offset="1" stop-color="#00C2F4"/></linearGradient>
+    <linearGradient id="g-ml" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0058D6"/><stop offset="1" stop-color="#0A86F5"/></linearGradient>
+    <linearGradient id="g-mr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0584F5"/><stop offset="1" stop-color="#00C8F5"/></linearGradient>
+  </defs>
+  <symbol id="mlogo" viewBox="0 0 48 40">
+    <path d="M5 37 L15 5 L24 23" fill="none" stroke="url(#g-ml)" stroke-width="8.5" stroke-linejoin="round"/>
+    <path d="M24 23 L33 5 L43 37" fill="none" stroke="url(#g-mr)" stroke-width="8.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="nexus" viewBox="0 0 64 64">
+    <path d="M20 17 L26 5 L32 12 L38 5 L44 17" fill="none" stroke="url(#g-m)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="5" y="26" width="6" height="12" rx="3" fill="#0584F5"/>
+    <rect x="53" y="26" width="6" height="12" rx="3" fill="#00C2F4"/>
+    <rect x="10" y="16" width="44" height="33" rx="12" fill="#04243D"/>
+    <rect x="16" y="22" width="32" height="19" rx="8" fill="#E6F3FC"/>
+    <rect x="23" y="27.5" width="5" height="8" rx="2.5" fill="#04243D"/>
+    <rect x="36" y="27.5" width="5" height="8" rx="2.5" fill="#04243D"/>
+    <rect x="19" y="51" width="26" height="10" rx="5" fill="url(#g-m)"/>
+    <path d="M23.5 56 h5.5 l2 -3 l3 6 l2 -3 h4.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<aside class="proto-bar" id="protoBar" aria-label="Aviso de prototipo">
+  <span class="dot" aria-hidden="true"></span>
+  <span><b>Versión prototipo.</b> Nexus trabaja con casos clínicos simulados con fines educativos; no lo uses con pacientes reales.</span>
+  <button type="button" id="closeBar" aria-label="Cerrar aviso">×</button>
+</aside>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="#">
+        <svg width="46" height="38" role="img" aria-label="Logo de MEDNEXUS"><use href="#mlogo"/></svg>
+        <span class="name"><b>MEDNEXUS</b><small>Asistente inteligente para el razonamiento clínico</small></span>
+        <span class="badge" data-version>Prototipo</span>
+      </a>
+      <div class="nav-links">
+        <a href="#como-usar">Cómo usarlo</a>
+        <a href="#que-hace">Qué hace</a>
+        <a href="#novedades">Novedades</a>
+        <a href="#proyecto">Proyecto</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="rule" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <main>
+    <section class="hero" aria-label="Asistente Nexus">
+      <div class="intro">
+        <div class="avatar-xl"><svg width="96" height="96" aria-hidden="true"><use href="#nexus"/></svg></div>
+        <span class="kicker">Asistente MEDNEXUS</span>
+        <h1>Hola, soy Nexus.</h1>
+        <p>Te ayudo a analizar casos clínicos simulados: detecto la información que falta, te digo qué tan seguro estoy y explico con evidencia.</p>
+        <div class="suggest" id="suggest"></div>
+      </div>
+
+      <div class="chat" id="chat">
+        <div class="chat-head">
+          <svg width="32" height="32" aria-hidden="true"><use href="#nexus"/></svg>
+          <div class="who">
+            <b>Nexus</b>
+            <span class="live">En línea · sin registro</span>
+            <span class="mode" id="modo">Respuestas de demostración</span>
+          </div>
+          <button class="ghost primary" id="btnInforme" type="button" disabled aria-label="Generar informe de apoyo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+            Informe
+          </button>
+          <button class="ghost" id="reset" type="button" aria-label="Nueva conversación"><span class="long">Nueva conversación</span><span class="short">Nueva</span></button>
+        </div>
+        <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversación con Nexus"></div>
+        <form class="composer" id="form" autocomplete="off">
+          <button class="tool soon" type="button" data-soon="Adjuntar estudios" aria-label="Adjuntar estudios (próximamente)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52637A" stroke-width="2" aria-hidden="true"><path d="M21 12l-8.5 8.5a5 5 0 01-7-7L14 5a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 8"/></svg><span class="tip">Próximamente</span></button>
+          <label class="sr-only" for="input">Escribe tu pregunta</label>
+          <input id="input" placeholder="Escribe tu duda o describe un caso simulado…" maxlength="600">
+          <button class="tool" id="mic" type="button" aria-label="Dictar por voz" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1F3C" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span class="tip">Dictar por voz</span></button>
+          <button class="send" type="submit">Enviar</button>
+        </form>
+        <div class="disclaimer">Prototipo con fines educativos: Nexus no sustituye al médico. En una emergencia real llama al 911.</div>
+      </div>
+    </section>
+
+    <section class="block" id="como-usar">
+      <h2><span class="h-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span>Cómo usar a Nexus</h2>
+      <div class="steps">
+        <div class="step"><b>Describe el caso</b><span>Toca "Analizar un caso simulado" y dile la edad, el sexo y el síntoma principal del paciente simulado.</span></div>
+        <div class="step"><b>Completa lo que falta</b><span>Nexus te dice qué datos faltan. Escríbelos, por ejemplo <code>troponina negativa</code>, y el análisis se actualiza.</span></div>
+        <div class="step"><b>Genera el informe</b><span>Toca "Informe" para obtener un informe de apoyo que el médico revisa, aprueba e imprime.</span></div>
+      </div>
+    </section>
+
+    <section class="block" id="que-hace">
+      <h2><span class="h-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg></span>Qué hace Nexus</h2>
+      <div class="grid4">
+        <div class="mod azul"><span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#04243D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a4 4 0 008 0V3"/><path d="M9 12v3a5 5 0 0010 0v-1"/><circle cx="19" cy="12" r="2"/></svg></span><b>Análisis clínico</b><span>Organiza la información del caso y propone hipótesis.</span></div>
+        <div class="mod naranja"><span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#04243D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg></span><b>Detección de omisiones</b><span>Señala los datos que faltan y su nivel de incertidumbre.</span></div>
+        <div class="mod cian"><span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#04243D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><b>Inteligencia científica</b><span>Explica cada hipótesis con guías y escalas reconocidas.</span></div>
+        <div class="mod verde"><span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#04243D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-4M12 16V8M17 16V5"/></svg></span><b>Análisis evolutivo</b><span>Actualiza el análisis con cada dato nuevo y registra cómo cambió.</span></div>
+      </div>
+    </section>
+
+    <section class="block" id="novedades">
+      <h2><span class="h-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 01-2-2z"/><path d="M17 9h3v8a2 2 0 01-2 2"/><path d="M8 9h5M8 13h5"/></svg></span>Novedades en salud digital</h2>
+      <div class="grid3">
+        <a class="news" target="_blank" rel="noopener" href="https://www.gob.mx/salud/prensa/198-el-innn-impulsa-proyectos-de-inteligencia-artificial-para-transformar-la-atencion-de-personas-con-enfermedad-de-parkinson">
+          <span class="tag">NOTICIA · JUL 2026</span>
+          <b>El INNN impulsa proyectos de IA para la atención de personas con Parkinson</b>
+          <small>Secretaría de Salud</small>
+        </a>
+        <a class="news" target="_blank" rel="noopener" href="https://doi.org/10.62954/g1qa3868">
+          <span class="tag green">ESTUDIO · 2026</span>
+          <b>IA en medicina: percepciones de estudiantes y trabajadores de la salud</b>
+          <small>Revista Mexicana de Investigación Médica</small>
+        </a>
+        <a class="news" target="_blank" rel="noopener" href="https://www.gob.mx/salud/prensa/201-hospital-general-de-mexico-inaugura-el-centro-de-investigacion-en-aplicaciones-tecnologicas-para-la-salud">
+          <span class="tag">NOTICIA · 2018</span>
+          <b>Hospital General de México abre centro de investigación en tecnologías para la salud</b>
+          <small>Secretaría de Salud</small>
+        </a>
+      </div>
+    </section>
+
+    <section class="block" id="proyecto">
+      <h2><span class="h-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>El proyecto</h2>
+      <div class="project">
+        <div class="dark">
+          <span class="k">Pregunta de investigación</span>
+          <p>¿Cómo influye un sistema de IA que detecta información faltante y genera explicaciones basadas en evidencia en la calidad del análisis de casos clínicos simulados?</p>
+        </div>
+        <div class="blue">
+          <span class="k">Hipótesis</span>
+          <p>Si la IA identifica datos faltantes, detecta incertidumbre y explica con evidencia, mejorará la organización y calidad del análisis de casos clínicos simulados.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="fbrand"><svg width="34" height="28" aria-hidden="true"><use href="#mlogo"/></svg>MEDNEXUS</div><br>
+  Christian Iván Ortega Juárez · Leonardo Moreno Toxqui · Asesor técnico: Alex Gael Dionicio Altamirano<br>
+  Asesora: Azalia Amaranta Guzmán Rodríguez<br>
+  Expociencias · Categoría SM — Medicina y Salud<br>
+  Nexus no sustituye al médico ni toma decisiones clínicas autónomas.
+  <div class="meta"><span data-version>Prototipo</span><span aria-hidden="true">·</span><button type="button" id="openAbout">Acerca de este prototipo</button></div>
+</footer>
+
+<dialog id="about" aria-labelledby="aboutTitle">
+  <div class="dlg">
+    <h3 id="aboutTitle">Acerca de este prototipo</h3>
+    <p>MEDNEXUS demuestra cómo un asistente puede detectar información faltante, reconocer su incertidumbre y explicar con evidencia al analizar casos clínicos simulados.</p>
+    <ol class="stages">
+      <li><span>1. Anteproyecto</span><span class="st ok">Completada</span></li>
+      <li><span>2. Diseño de interfaz</span><span class="st ok">Completada</span></li>
+      <li><span>3. Prototipo funcional</span><span class="st ok">Completada</span></li>
+      <li class="now"><span><b>4. Integración de IA</b></span><span class="st cur" id="st4">Lista para activar</span></li>
+      <li><span>5. Evaluación con profesionales</span><span class="st pend">Pendiente</span></li>
+      <li><span>6. Resultados</span><span class="st pend">Pendiente</span></li>
+    </ol>
+    <button class="close" type="button" id="closeAbout">Entendido</button>
+  </div>
+</dialog>
+
+<dialog id="informe" aria-labelledby="repTitle">
+  <div class="rep">
+    <div class="rep-head">
+      <svg width="44" height="44" aria-hidden="true"><use href="#nexus"/></svg>
+      <div class="t">
+        <h3 id="repTitle">Informe de apoyo · caso simulado</h3>
+        <small><span id="repFecha"></span> · <span id="repModo"></span></small>
+      </div>
+      <span class="rep-estado" id="repEstado">Borrador · pendiente de revisión médica</span>
+    </div>
+    <div id="repBody"></div>
+    <div class="rep-review">
+      <label>Médico revisor
+        <input type="text" id="repMedico" placeholder="Nombre y cédula del médico" maxlength="120">
+      </label>
+      <label>Nota del médico
+        <textarea id="repNota" rows="3" placeholder="Juicio clínico, correcciones o indicaciones…" maxlength="800"></textarea>
+      </label>
+      <label class="check"><input type="checkbox" id="repRevisado"> Revisé el análisis y apruebo este informe</label>
+    </div>
+    <p class="rep-foot">Generado por MEDNEXUS con fines educativos sobre un caso simulado. No sustituye el juicio clínico; solo tiene validez una vez revisado por un médico.</p>
+    <div class="rep-actions no-print">
+      <button type="button" id="repCerrar">Cerrar</button>
+      <button type="button" id="repCopiar">Copiar texto</button>
+      <button type="button" class="main" id="repImprimir">Imprimir o guardar PDF</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/nexus-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
