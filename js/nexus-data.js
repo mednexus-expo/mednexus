@@ -47,7 +47,7 @@ window.NEXUS_DATA = {
     { re: /equipo|autor|integrantes|asesor|qui[eé]n(es)? (lo )?(hizo|hicieron|cre[oó]|crearon|desarroll|program)/, r: 'El proyecto es de Christian Iván Ortega Juárez y Leonardo Moreno Toxqui, con Alex Gael Dionicio Altamirano como asesor técnico. La asesora del proyecto es Azalia Amaranta Guzmán Rodríguez.' },
     { re: /qu[eé] es (mednexus|nexus|esto|este proyecto|este sitio)|mednexus|proyecto|qui[eé]n eres|de qu[eé] trata|^nexus/, r: 'MEDNEXUS es un proyecto de investigación de Expociencias (Medicina y Salud). Yo, Nexus, soy su asistente: apoyo el análisis de casos clínicos simulados identificando información faltante, reconociendo mi incertidumbre y explicando con evidencia.' },
     { re: /noticia|novedad|fuente|evidencia|bibliograf/, r: 'Me apoyo en guías clínicas y escalas reconocidas, que cito en cada análisis. En la sección "Novedades en salud digital" de esta página hay noticias e investigaciones sobre IA aplicada a la salud en México.' },
-    { re: /^(hola|buen[oa]s|hey|qu[eé] tal|saludos)/, r: '¡Hola! ¿Quieres que analicemos un caso simulado o prefieres que te explique cómo funciono?' },
+    { re: /^(h?o+l+a+s?|buen[oa]s|hey|qu[eé] (tal|onda|hay)|saludos|hi\b|hello)/, r: '¡Hola! ¿Quieres que analicemos un caso simulado o prefieres que te explique cómo funciono?' },
     { re: /gracias|excelente|genial|perfecto/, r: 'Con gusto. Si quieres, podemos analizar otro caso simulado o generar el informe del caso actual.' },
     { re: /adi[oó]s|hasta luego|bye/, r: '¡Hasta luego! Recuerda que en una emergencia real debes llamar al 911.' }
   ],
